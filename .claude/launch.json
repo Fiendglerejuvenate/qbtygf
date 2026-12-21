@@ -1,0 +1,77 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "vietlens-artifact",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "prototype/node_modules/vite/bin/vite.js",
+        "--config",
+        "prototype/preview/vite.config.mjs"
+      ],
+      "port": 5179
+    },
+    {
+      "name": "vietlens-dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "apps/web/node_modules/vite/bin/vite.js",
+        "apps/web",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "3000"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "vietlens-dev-3010",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "apps/web/node_modules/vite/bin/vite.js",
+        "apps/web",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "3010"
+      ],
+      "port": 3010
+    },
+    {
+      "name": "vietlens-gateway",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "set -a; . infra/.env; set +a; cd services/gateway && DATABASE_URL=\"$GATEWAY_DATABASE_URL\" exec go run ./cmd/api"
+      ],
+      "port": 8081
+    },
+    {
+      "name": "vietlens-web-gateway",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "set -a; . infra/.env; set +a; cd apps/web && HM_MARKET_SOURCE=gateway HM_GATEWAY_URL=http://localhost:8081 VITE_HM_DEMO_TIER_SWITCH=true exec node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 3100"
+      ],
+      "port": 3100
+    },
+    {
+      "name": "vietlens-auth-web",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "set -a; . infra/.env; set +a; cd apps/web && exec node node_modules/vite/bin/vite.js --host localhost --port 3000"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "vietlens-auth-gateway",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "set -a; . infra/.env; set +a; cd services/gateway && DATABASE_URL=\"$GATEWAY_DATABASE_URL\" HM_GATEWAY_ADDR=:8082 HM_AUTH_JWKS_URL=http://localhost:3020/api/auth/jwks HM_AUTH_ISSUER=http://localhost:3020 exec go run ./cmd/api"
+      ],
+      "port": 8082
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+// 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+import { createFileRoute } from '@tanstack/react-router'
+import { SignalPerfPage } from '../features/factors/SignalPerfPage'
+import { getPublicPerformance } from '../lib/market/factors'
+export const Route = createFileRoute('/dashboard/hieu-suat-tin-hieu')({
+  loader: async () => ({ perf: await getPublicPerformance() }),
+  head: () => ({ meta: [{ title: 'Hiệu suất tín hiệu · VietLens' }] }),
+  component: () => <SignalPerfPage {...Route.useLoaderData()} />,
+})

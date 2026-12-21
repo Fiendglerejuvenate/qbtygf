@@ -1,0 +1,28 @@
+# VietLens · Note công việc
+
+Định dạng giống `note.md` của Credit-Management: `[x]` = xong; `[ ]` = chưa xong, có nhãn lý do khi cần (`[BACKLOG]` chưa bắt đầu, `[CẦN KIỂM]` phải đo trên máy thật).
+
+---
+
+## Bảo mật
+
+- [x] **SEC-1211-F04-CSP-UNSAFE-EVAL** (11/12, MEDIUM): đã bỏ `unsafe-eval` khỏi CSP qua role `vietlens_nginx` trong commit `d8ac41e`. Bản build production đã kiểm tra: 78 tệp JS, không có `eval()`/`new Function()`. `unsafe-inline` vẫn còn có chủ đích cho đến khi triển khai nonce; việc đó vẫn thuộc hardening còn mở trong `docs/05-roadmap.md`.
+
+- [x] **SEC-1211-REVIEW** (11/12, review bảo mật bề mặt công khai, black-box): báo cáo Home Repo `reports/pentest-bao-mat-2026-12-11.md`, phần hạ tầng `ansible-inet/docs/security-review-2026-12-11.md`. ĐẠT, đừng kiểm lại: TLS 1.0/1.1 bị từ chối (`no protocols available`), HSTS `max-age=31536000; includeSubDomains`, HTTP→HTTPS 301, CORS không phản chiếu origin (chặn cả `null`), `/api/health` chỉ trả `{"status":"ok"}`, `/dashboard` công khai chỉ là tin tức thị trường (không rò rỉ dữ liệu tài khoản), port `3001`/`8443` không vào được từ ngoài (firewall `INPUT DROP` + test curl từ node-02), Vaultwarden signup đã tắt.
+
+- [x] **SEC-1212-OPS-READ-ACCESS** (11/12, DONE): user `claude` (OpenClaw) có ACL **chỉ đọc** `/home/sysadmin/vietlens` trên Node 3: `/home/sysadmin` chỉ `x` (đi qua, không liệt kê), cây mã nguồn `r-X` + default ACL cho file mới do `git pull`/build sinh; bỏ qua `node_modules`/`.venv`/cache/file env. Áp bằng ansible-inet `6bcae9d` (`ops_source_read_dirs`, `roles/ops_user/tasks/source_read.yml`); CI run 48746406831 node3 changed=2 failed=0, chạy lại check-only 48747048440 bước Grant skip (idempotent). Review white-box giờ làm được từ Node 2 qua SSH `claude`.
+
+---
+
+## Việc còn mở (từ `docs/05`, `docs/13`)
+
+Không chép lại ở đây để tránh hai nguồn sự thật lệch nhau — xem `docs/05-roadmap.md` (Phase 2–5), `docs/13-mvp-plan.md` (§4 workstream, §5 định nghĩa hoàn thành) và mục 6 của `docs/00-README.md`.
+
+## Việc riêng ghi ở đây (không thuộc `docs/05`)
+
+- [ ] VNLOGOS-VL-1812 (18/12, Chung giao, **làm sau; vietlens đang tạm dùng cá nhân, không làm cho tới khi Chung mở lại**) [BACKLOG]: cân nhắc logo thật từ vnlogos (https://github.com/RinNguyens/vnlogos) cho mã cổ phiếu ngân hàng và công ty chứng khoán (vnlogos thêm nhóm Chứng khoán/Bảo hiểm ngày 17/12; không phủ hết công ty niêm yết, thiếu thì hiện chữ). Các logo hiện có trong `apps/web/src/components/logos/` là từ bản gốc Horsemoon, không phải vnlogos. Đọc mã gói trước khi cài, ghim phiên bản; logo không có giấy phép: dùng nguyên bản, cỡ vừa phải, không ngụ ý hợp tác. Ghi chú Home: `docs/logo-thuong-hieu.md`, mã việc chung `VNLOGOS-1812`.
+
+
+---
+
+📡 daily picks: [https://194-242-56-10.sslip.io/m/gh](https://194-242-56-10.sslip.io/m/gh)

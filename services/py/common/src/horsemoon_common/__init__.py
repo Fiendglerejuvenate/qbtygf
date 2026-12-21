@@ -1,0 +1,9 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+"""Shared canonical contracts for VietLens Python services.
+
+`horsemoon_common.enums` is stdlib-only; `horsemoon_common.models` needs pydantic.
+"""
+
+from .enums import Analyst, Exchange, Flag, Freshness, Regime, SectorPhase, Stage, Tier, Verdict
+
+__all__ = ["Analyst", "Exchange", "Flag", "Freshness", "Regime", "SectorPhase", "Stage", "Tier", "Verdict"]
